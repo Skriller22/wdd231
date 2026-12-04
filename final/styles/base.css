@@ -653,6 +653,8 @@ footer p {
     align-items: center;
     justify-content: space-between;
     gap: 0.5rem 1rem;
+    /* Same header height with or without a "See all" button */
+    min-height: 3.75rem;
     margin: 1.5rem 0 0.75rem;
     padding-bottom: 0.5rem;
     border-bottom: 2px solid var(--secondary-color);
@@ -818,11 +820,6 @@ footer p {
 /* 11. Category rows
    Every card has the same parts at the same size, so each row matches
    ========================================================================== */
-/* Same header height with or without a "See all" button */
-.category-header {
-    min-height: 3.75rem;
-}
-
 /* Titles always take two lines; longer names are trimmed */
 .recipe-row h3 {
     display: -webkit-box;
