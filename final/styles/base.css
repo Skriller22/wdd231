@@ -11,6 +11,10 @@
    5. Buttons
    6. Site plan
    7. Footer
+   8. Home and inner pages
+   9. Recipes page
+   10. Join form and results
+   11. Category rows
    ========================================================================== */
 
 
@@ -33,12 +37,25 @@
     --background-color: #fbfaf6;
     --card-bg: #ffffff;
     --chrome-bg: #f7f5ef;
+    /* Light browns for the cookbook page edges under the header */
+    --paper-color: #f1e3c8;
+    --paper-line: #c8ab7e;
+    --page-edge-height: 14px;
+    --tab-radius: 4px;
     --text-color: #000000;
     --font-heading: 'Fredoka', sans-serif;
     --font-family: 'Nunito', sans-serif;
     --font-recipe: 'Lora', Georgia, serif;
     --transition: 0.4s ease;
-    --max-render-width: 2048px;
+    /* The whole site fills the screen up to a 2K (2560px) display */
+    --max-render-width: 2560px;
+    /* One side margin shared by the header, content, and footer */
+    --gutter: 1rem;
+}
+
+/* Reserving the scrollbar keeps column counts steady as content loads */
+html {
+    scrollbar-gutter: stable;
 }
 
 * {
@@ -75,8 +92,12 @@ a:focus-visible {
 header {
     display: flex;
     flex-direction: column;
-    background-color: var(--chrome-bg);
-    border-bottom: 3px solid var(--primary-color);
+    padding-bottom: var(--page-edge-height);
+    background:
+        repeating-linear-gradient(var(--paper-color) 0 3px, var(--paper-line) 3px 4px)
+            bottom / 100% var(--page-edge-height) no-repeat,
+        var(--chrome-bg);
+    border-bottom: 2px solid var(--paper-line);
 }
 
 .header-title {
@@ -84,7 +105,7 @@ header {
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    margin: 0.5rem 1rem;
+    margin: 0.5rem var(--gutter);
 }
 
 .header-title h2 {
@@ -105,7 +126,6 @@ header {
     height: 40px;
     background: none;
     border: 1px solid transparent;
-    border-radius: 8px;
     cursor: pointer;
     transition: background-color var(--transition), border-color var(--transition);
 }
@@ -156,16 +176,40 @@ nav ul li:nth-child(3n) {
     --tab-tint: var(--tertiary-color-light);
 }
 
+/* Each tab belongs to a different page, so no two neighbors stick out alike.
+   The inset shortens side tabs on mobile; the height sizes top tabs. */
+nav ul li:nth-child(4n + 1) {
+    --tab-inset: 1rem;
+    --tab-height: 2.75rem;
+}
+
+nav ul li:nth-child(4n + 2) {
+    --tab-inset: 2.5rem;
+    --tab-height: 2.25rem;
+}
+
+nav ul li:nth-child(4n + 3) {
+    --tab-inset: 1.75rem;
+    --tab-height: 2.55rem;
+}
+
+nav ul li:nth-child(4n) {
+    --tab-inset: 3.25rem;
+    --tab-height: 2.05rem;
+}
+
 nav ul li a {
     display: block;
+    margin-right: var(--tab-inset);
     padding: 0.6rem 1rem;
     color: var(--text-color);
     text-decoration: none;
     background-color: var(--tab-tint);
     border: 2px solid var(--tab);
     border-left-width: 8px;
-    border-radius: 0 12px 12px 0;
-    transition: background-color var(--transition), transform var(--transition), box-shadow var(--transition);
+    border-radius: 0 var(--tab-radius) var(--tab-radius) 0;
+    transition: background-color var(--transition), transform var(--transition), box-shadow var(--transition),
+        height var(--transition);
 }
 
 nav ul li a:hover,
@@ -174,19 +218,19 @@ nav ul li a:focus-visible {
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
 }
 
-/* The open tab sticks out the furthest, like the page you are on */
+/* The open tab keeps its own colors and stretches the furthest */
 nav ul li a[aria-current="page"] {
-    background-color: var(--card-bg);
+    margin-right: 0;
     font-weight: bold;
-    transform: translateX(12px);
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    transform: none;
+    box-shadow: none;
 }
 
 
 /* 3. Main and typography
    ========================================================================== */
 main {
-    padding: 1rem;
+    padding: var(--gutter);
 }
 
 h1,
@@ -211,7 +255,6 @@ h2 {
     background-color: var(--card-bg);
     border: 1px solid var(--primary-color-light);
     border-top: 4px solid var(--tertiary-color);
-    border-radius: 8px;
     padding: 1rem;
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
     transition: box-shadow var(--transition), transform var(--transition);
@@ -241,7 +284,6 @@ h2 {
     color: var(--background-color);
     border: none;
     border-bottom: 4px solid var(--primary-color-darker);
-    border-radius: 8px;
     font: inherit;
     font-family: var(--font-heading);
     font-weight: 600;
@@ -264,11 +306,6 @@ h2 {
 
 /* 6. Site plan
    ========================================================================== */
-.siteplan-main {
-    max-width: 900px;
-    margin: 0 auto;
-}
-
 .siteplan-main h2 {
     margin-top: 1.5rem;
 }
@@ -298,7 +335,6 @@ h2 {
     display: block;
     height: 56px;
     border: 1px solid var(--primary-color-light);
-    border-radius: 8px;
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
 }
 
@@ -313,7 +349,6 @@ h2 {
 .siteplan-main img {
     display: block;
     border: 1px solid var(--primary-color-light);
-    border-radius: 8px;
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
 }
 
@@ -321,7 +356,7 @@ h2 {
 /* 7. Footer
    ========================================================================== */
 footer {
-    padding: 1rem;
+    padding: 1rem var(--gutter);
     background-color: var(--chrome-bg);
     border-top: 3px solid var(--primary-color);
 }
@@ -333,19 +368,19 @@ footer p {
 /* Two columns: info on the left, socials on the right */
 .footer-columns {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
     align-items: center;
     gap: 1rem;
 }
 
 .footer-info {
-    text-align: left;
+    text-align: center;
 }
 
 .footer-social {
     display: flex;
     flex-wrap: wrap;
-    justify-content: flex-end;
+    justify-content: center;
     gap: 0.5rem;
 }
 
@@ -368,7 +403,6 @@ footer p {
 .footer-social a {
     display: flex;
     padding: 0.4rem;
-    border-radius: 8px;
     transition: background-color var(--transition), transform var(--transition);
 }
 
@@ -381,4 +415,446 @@ footer p {
 .footer-social img {
     width: 32px;
     height: 32px;
+}
+
+
+/* 8. Home and inner pages
+   ========================================================================== */
+/* Pages fill the width, but running text stays a comfortable reading length */
+.page-main :is(p, li),
+.siteplan-main :is(p, li) {
+    max-width: 80ch;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.home-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    padding: 0 var(--gutter) var(--gutter);
+}
+
+.hero {
+    position: relative;
+    margin: 0 calc(-1 * var(--gutter));
+}
+
+.hero img,
+.home-photo {
+    display: block;
+    width: 100%;
+    object-fit: cover;
+}
+
+.hero img {
+    height: 260px;
+}
+
+.hero-button {
+    position: absolute;
+    right: 1rem;
+    bottom: 1rem;
+    left: 1rem;
+    text-align: center;
+}
+
+.panel-button {
+    display: block;
+    text-align: center;
+}
+
+/* Mobile: the panels share one spot, so the card is always as tall as the
+   taller of the two and nothing below moves when switching */
+.spotlight {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.spotlight-panel {
+    grid-area: 1 / 1;
+    visibility: hidden;
+}
+
+.spotlight-panel.active {
+    visibility: visible;
+}
+
+/* Holds the recipe's space while it loads */
+#featured-recipe {
+    min-height: 23rem;
+}
+
+/* The switch buttons hang below the card like the header tabs, upside down */
+.spotlight-tabs {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.35rem;
+    padding: 0 0.75rem;
+}
+
+.spotlight-tabs button {
+    flex: 1;
+    height: 2.75rem;
+    padding: 0 0.5rem;
+    background-color: var(--primary-color-light);
+    color: var(--text-color);
+    border: 2px solid var(--primary-color);
+    border-top: 0;
+    border-radius: 0 0 var(--tab-radius) var(--tab-radius);
+    font-family: var(--font-heading);
+    cursor: pointer;
+    transition: height var(--transition);
+}
+
+.spotlight-tabs button:nth-child(2) {
+    background-color: var(--secondary-color-light);
+    border-color: var(--secondary-color);
+}
+
+/* As in the header, the selected tab only stretches further and turns bold */
+.spotlight-tabs button[aria-pressed="true"] {
+    height: 3.35rem;
+    font-weight: 600;
+}
+
+.spotlight-tabs button:focus-visible {
+    outline: 2px solid var(--primary-color-darker);
+    outline-offset: 2px;
+}
+
+/* The card ends in page edges, and stays put so the tabs remain attached */
+@media screen and (max-width: 767px) {
+    .spotlight .card {
+        border-bottom: 6px double var(--paper-line);
+        transform: none;
+    }
+}
+
+.story img {
+    display: block;
+    width: 100%;
+}
+
+.monthly img {
+    display: block;
+    width: min(250px, 100%);
+    margin: 0 auto;
+}
+
+.monthly {
+    text-align: center;
+}
+
+/* Favorites on the Profile page use smaller cards at every size */
+.recipe-grid.favorites-grid {
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 0.75rem;
+}
+
+.favorites-grid .card {
+    padding: 0.625rem;
+}
+
+.favorites-grid h3 {
+    margin: 0.5rem 0;
+    font-size: 0.95rem;
+    overflow-wrap: anywhere;
+}
+
+.favorites-grid .card dl {
+    gap: 0.125rem 0.5rem;
+    font-size: 0.8rem;
+    overflow-wrap: anywhere;
+}
+
+.favorites-grid .card-actions > * {
+    flex: 1 1 auto;
+    padding: 0.4rem;
+    white-space: nowrap;
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+/* Phones: preview and favorite recipes sit two across, with the details
+   saved for the recipe itself */
+@media screen and (max-width: 767px) {
+    .recipe-grid:is(.featured-grid, .favorites-grid, .recipe-row) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.75rem;
+    }
+
+    :is(.featured-grid, .favorites-grid, .recipe-row) .card {
+        padding: 0.5rem;
+    }
+
+    :is(.featured-grid, .favorites-grid, .recipe-row) h3 {
+        margin: 0.5rem 0;
+        font-size: 0.95rem;
+        overflow-wrap: anywhere;
+    }
+
+    :is(.featured-grid, .favorites-grid, .recipe-row) .card dl {
+        display: none;
+    }
+
+    :is(.featured-grid, .favorites-grid, .recipe-row) .card-actions > * {
+        flex: 1;
+        padding: 0.5rem;
+        font-size: 0.9rem;
+        text-align: center;
+    }
+}
+
+/* The home photo only appears in the desktop wireframe */
+.home-photo {
+    display: none;
+}
+
+
+/* 9. Recipes page
+   ========================================================================== */
+.recipe-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 1rem;
+}
+
+.recipe-filters label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.recipe-filters input,
+.recipe-filters select {
+    padding: 0.5rem;
+    font: inherit;
+    border: 2px solid var(--primary-color);
+}
+
+.recipe-filters .favorites-filter {
+    flex-direction: row;
+    align-items: center;
+    padding: 0.6rem 0;
+}
+
+.category-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    margin: 1.5rem 0 0.75rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--secondary-color);
+}
+
+.category-header h2 {
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+
+.recipe-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1rem;
+}
+
+.recipe-grid .card {
+    position: relative;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.recipe-grid img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+}
+
+.recipe-card dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.25rem 0.75rem;
+    margin-top: 0;
+}
+
+.recipe-card dt {
+    font-weight: 700;
+}
+
+.recipe-card dd {
+    margin: 0;
+}
+
+.card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-top: auto;
+}
+
+.favorite-button {
+    padding: 0.5rem 0.75rem;
+    background-color: var(--card-bg);
+    color: var(--tertiary-color);
+    border: 2px solid var(--tertiary-color);
+    font-family: var(--font-heading);
+    cursor: pointer;
+    transition: background-color var(--transition);
+}
+
+.favorite-button:hover,
+.favorite-button:focus-visible,
+.favorite-button[aria-pressed="true"] {
+    background-color: var(--tertiary-color-light);
+    color: var(--text-color);
+}
+
+.recipe-dialog {
+    width: min(640px, calc(100% - 2rem));
+    max-height: 90vh;
+    padding: 1rem;
+    border: none;
+    border-top: 4px solid var(--tertiary-color);
+}
+
+.recipe-dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.6);
+}
+
+.recipe-dialog img {
+    display: block;
+    width: min(350px, 100%);
+    margin-bottom: 0.75rem;
+}
+
+.recipe-dialog li {
+    margin-bottom: 0.5rem;
+}
+
+.dialog-close {
+    float: right;
+    margin-left: 0.5rem;
+}
+
+
+/* 10. Join form and results
+   ========================================================================== */
+.join-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-width: 480px;
+    margin-bottom: 2rem;
+}
+
+.join-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.join-form input,
+.join-form select,
+.join-form textarea {
+    width: 100%;
+    padding: 0.5rem;
+    font: inherit;
+    background-color: var(--card-bg);
+    border: 2px solid var(--primary-color);
+}
+
+.join-form .button {
+    align-self: flex-start;
+}
+
+/* Only flag a field after the visitor has had a chance to fill it in */
+.join-form :user-invalid {
+    border-color: var(--tertiary-color);
+}
+
+.submission {
+    max-width: 40rem;
+    overflow-wrap: anywhere;
+}
+
+.submission dt {
+    font-weight: 700;
+}
+
+.submission dd {
+    margin: 0 0 0.75rem;
+}
+
+.profile-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+}
+
+#profile-view .submission {
+    max-width: 480px;
+}
+
+.join-form .favorite-button {
+    align-self: flex-start;
+}
+
+
+/* 11. Category rows
+   Every card has the same parts at the same size, so each row matches
+   ========================================================================== */
+/* Same header height with or without a "See all" button */
+.category-header {
+    min-height: 3.75rem;
+}
+
+/* Titles always take two lines; longer names are trimmed */
+.recipe-row h3 {
+    display: -webkit-box;
+    min-height: 2.4em;
+    overflow: hidden;
+    line-height: 1.2;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+.recipe-row dd {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.recipe-row dl {
+    grid-template-columns: auto minmax(0, 1fr);
+}
+
+.recipe-row .card-actions {
+    flex-wrap: nowrap;
+}
+
+.recipe-row .card-actions > * {
+    padding-inline: 0.6rem;
+    white-space: nowrap;
+}
+
+/* On narrow cards the two buttons always stack */
+@media screen and (max-width: 767px) {
+    .recipe-row .card-actions {
+        flex-direction: column;
+    }
 }

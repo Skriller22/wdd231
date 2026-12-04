@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Join Frugal Feast and keep track of your favorite budget recipes.">
+    <meta name="author" content="Matthew Remington">
+    <link rel="icon" href="favicon.svg">
+    <title>Profile | Frugal Feast</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="styles/normalize.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Lora:wght@400;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+    <link href="styles/base.css" rel="stylesheet">
+    <link href="styles/larger.css" rel="stylesheet">
+    <script src="scripts/date.js" defer></script>
+    <script src="scripts/navigation.js" defer></script>
+    <script src="scripts/join.js" type="module"></script>
+    <script src="scripts/profile.js" type="module"></script>
+</head>
+<body>
+    <header>
+        <div class="header-title">
+            <img src="favicon.svg" class="logo-image" alt="Frugal Feast logo">
+            <h2>Frugal Feast</h2>
+            <button class="header-btn" id="hamburger-close" type="button" aria-expanded="false" aria-label="Open menu" aria-controls="site-nav">
+                <img src="images/menu-open.svg" alt="Open menu">
+            </button>
+        </div>
+        <nav id="site-nav">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="recipes.html">Recipes</a></li>
+                <li><a href="profile.html" aria-current="page">Profile</a></li>
+                <li><a href="siteplan.html">Site Plan</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main class="page-main">
+        <h1>Profile</h1>
+        <div class="profile-columns">
+            <div class="account-column">
+                <h2 id="join">Join Frugal Feast</h2>
+                <section id="profile-view" aria-labelledby="join" hidden>
+                    <dl class="card submission">
+                        <dt>First name</dt><dd data-field="first-name"></dd>
+                        <dt>Last name</dt><dd data-field="last-name"></dd>
+                        <dt>Email address</dt><dd data-field="email"></dd>
+                        <dt>Describes you</dt><dd data-field="cook-type"></dd>
+                        <dt>Budget cooking</dt><dd data-field="message"></dd>
+                        <dt>Member since</dt><dd data-field="timestamp"></dd>
+                    </dl>
+                    <p class="profile-actions">
+                        <button type="button" class="button" id="edit-profile">Edit profile</button>
+                        <button type="button" class="favorite-button" id="remove-profile">Remove profile</button>
+                    </p>
+                </section>
+                <div id="join-panel">
+                    <p>Tell us a little about yourself. Fields marked * are required. Your profile is saved in this browser only.</p>
+                    <form class="join-form" id="join-form" method="get" action="thankyou.html">
+                        <label>First name *
+                            <input type="text" name="first-name" autocomplete="given-name" pattern=".*\S.*" required>
+                        </label>
+                        <label>Last name *
+                            <input type="text" name="last-name" autocomplete="family-name" pattern=".*\S.*" required>
+                        </label>
+                        <label>Email address *
+                            <input type="email" name="email" autocomplete="email" placeholder="you@example.com" required>
+                        </label>
+                        <label>Which best describes you? *
+                            <select name="cook-type" required>
+                                <option value="" selected disabled>Choose one</option>
+                                <option value="Parent">Parent</option>
+                                <option value="College student">College student</option>
+                                <option value="Single individual">Single individual</option>
+                                <option value="Cooking enthusiast">Cooking enthusiast</option>
+                            </select>
+                        </label>
+                        <label>What do you like to cook on a budget?
+                            <textarea name="message" rows="4" maxlength="500"></textarea>
+                        </label>
+                        <input type="hidden" name="timestamp" id="timestamp">
+                        <button type="submit" class="button">Join the Feast</button>
+                        <button type="button" class="favorite-button" id="cancel-edit" hidden>Cancel</button>
+                    </form>
+                </div>
+            </div>
+            <div class="favorites-column">
+                <h2 id="favorites-heading" tabindex="-1">Favorite Recipes</h2>
+                <p id="favorites-status" role="status">Loading your favorites...</p>
+                <div class="recipe-grid favorites-grid" id="favorites-list"></div>
+                <p><a href="recipes.html">Browse the Cookbook</a></p>
+            </div>
+        </div>
+    </main>
+    <footer>
+        <div class="footer-columns">
+            <div class="footer-info">
+                <p><strong>Frugal Feast</strong></p>
+                <p>WDD231 Final Project</p>
+            </div>
+            <div class="footer-social">
+                <a href="https://www.facebook.com" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><img src="images/facebook.svg" alt="" width="32" height="32"></a>
+                <a href="https://www.instagram.com" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><img src="images/instagram.svg" alt="" width="32" height="32"></a>
+                <a href="https://x.com" aria-label="X (Twitter)" target="_blank" rel="noopener noreferrer"><img src="images/twitter.svg" alt="" width="32" height="32"></a>
+                <a href="https://www.threads.com" aria-label="Threads" target="_blank" rel="noopener noreferrer"><img src="images/threads.svg" alt="" width="32" height="32"></a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>Matthew Remington - Idaho, USA</p>
+            <p>&copy; <span id="currentyear"></span> Frugal Feast</p>
+            <p id="lastModified">Last Modification</p>
+            <p><a href="attributions.html">Attributions</a></p>
+        </div>
+    </footer>
+</body>
+</html>

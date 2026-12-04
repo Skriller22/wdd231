@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Search and filter budget-friendly recipes from Frugal Feast.">
+    <meta name="author" content="Matthew Remington">
+    <link rel="icon" href="favicon.svg">
+    <title>Recipes | Frugal Feast</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="styles/normalize.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Lora:wght@400;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+    <link href="styles/base.css" rel="stylesheet">
+    <link href="styles/larger.css" rel="stylesheet">
+    <script src="scripts/date.js" defer></script>
+    <script src="scripts/navigation.js" defer></script>
+    <script src="scripts/recipes.js" type="module"></script>
+</head>
+<body>
+    <header>
+        <div class="header-title">
+            <img src="favicon.svg" class="logo-image" alt="Frugal Feast logo">
+            <h2>Frugal Feast</h2>
+            <button class="header-btn" id="hamburger-close" type="button" aria-expanded="false" aria-label="Open menu" aria-controls="site-nav">
+                <img src="images/menu-open.svg" alt="Open menu">
+            </button>
+        </div>
+        <nav id="site-nav">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="recipes.html" aria-current="page">Recipes</a></li>
+                <li><a href="profile.html">Profile</a></li>
+                <li><a href="siteplan.html">Site Plan</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main class="recipes-main">
+        <h1>Recipes</h1>
+        <form class="recipe-filters" id="recipe-filters" role="search">
+            <label>Search by name or ingredient
+                <input type="search" id="recipe-search" autocomplete="off">
+            </label>
+            <label>Category
+                <select id="recipe-category">
+                    <option value="">All categories</option>
+                </select>
+            </label>
+            <label>Sort by
+                <select id="recipe-sort">
+                    <option value="">Default order</option>
+                    <option value="fewest">Fewest ingredients</option>
+                    <option value="most">Most ingredients</option>
+                    <option value="name">Name (A to Z)</option>
+                    <option value="category">Category</option>
+                    <option value="cuisine">Cuisine</option>
+                </select>
+            </label>
+            <label class="favorites-filter">
+                <input type="checkbox" id="favorites-only">
+                Favorites only
+            </label>
+        </form>
+        <p id="recipe-status" role="status">Loading recipes...</p>
+        <div id="recipe-results"></div>
+        <p>Recipes and photos from <a href="https://www.themealdb.com" target="_blank" rel="noopener noreferrer">TheMealDB</a>.</p>
+
+        <dialog class="recipe-dialog recipe-card" id="recipe-dialog" aria-labelledby="dialog-title">
+            <button type="button" class="button dialog-close" id="dialog-close">Close</button>
+            <div id="dialog-content"></div>
+        </dialog>
+    </main>
+    <footer>
+        <div class="footer-columns">
+            <div class="footer-info">
+                <p><strong>Frugal Feast</strong></p>
+                <p>WDD231 Final Project</p>
+            </div>
+            <div class="footer-social">
+                <a href="https://www.facebook.com" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><img src="images/facebook.svg" alt="" width="32" height="32"></a>
+                <a href="https://www.instagram.com" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><img src="images/instagram.svg" alt="" width="32" height="32"></a>
+                <a href="https://x.com" aria-label="X (Twitter)" target="_blank" rel="noopener noreferrer"><img src="images/twitter.svg" alt="" width="32" height="32"></a>
+                <a href="https://www.threads.com" aria-label="Threads" target="_blank" rel="noopener noreferrer"><img src="images/threads.svg" alt="" width="32" height="32"></a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>Matthew Remington - Idaho, USA</p>
+            <p>&copy; <span id="currentyear"></span> Frugal Feast</p>
+            <p id="lastModified">Last Modification</p>
+            <p><a href="attributions.html">Attributions</a></p>
+        </div>
+    </footer>
+</body>
+</html>
